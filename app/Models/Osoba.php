@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Carbon\Carbon;
 class Osoba extends Model
 {
     protected $table = 'osoby';
@@ -57,5 +58,14 @@ class Osoba extends Model
         }
 
         return 'Mężczyzna';
+    }
+
+    public function getDataUrodzeniaStringAttribute()
+    {
+        if (!$this->data_urodzenia) {
+            return null;
+        }
+
+        return Carbon::parse($this->data_urodzenia)->format('Y-m-d');
     }
 }

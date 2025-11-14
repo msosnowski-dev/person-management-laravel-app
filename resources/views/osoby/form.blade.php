@@ -42,7 +42,7 @@
                         <div class="grid grid-cols-2 gap-5">
                             <div class="mb-4">
                                 <label for="data_urodzenia" class="block text-gray-700 font-bold mb-2">Data urodzenia</label>
-                                <input type="date" id="data_urodzenia" name="data_urodzenia" value="{{ old('data_urodzenia', $osoba->data_urodzenia ?? '') }}" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500 @error('data_urodzenia') is-invalid @enderror"  required>
+                                <input type="date" id="data_urodzenia" name="data_urodzenia" value="{{ old('data_urodzenia', $osoba->data_urodzenia_string ?? '') }}" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500 @error('data_urodzenia') is-invalid @enderror"  required>
                                 @error('data_urodzenia')
                                     <span class="invalid-feedback" role="alert">{{ $message }}</span>
                                 @enderror
