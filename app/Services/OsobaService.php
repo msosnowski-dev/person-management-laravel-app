@@ -11,11 +11,11 @@ class OsobaService
 {
     public function getFormData(?Osoba $osoba = null): array
     {
-
+        $firma_id = old('firma_id') ?? $osoba?->firma_id;
         return [
             'miejscowosci' => Miejscowosc::all(),
             'firmy' => Firma::all(),
-            'oddzialy_firmy' => $osoba ? OddzialFirmy::where('firma_id', $osoba->firma_id)->get() : collect(),
+            'oddzialy_firmy' => $firma_id ? OddzialFirmy::where('firma_id', $firma_id)->get() : collect(),
         ];
     }
 }
