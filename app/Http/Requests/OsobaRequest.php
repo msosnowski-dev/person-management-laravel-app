@@ -16,7 +16,6 @@ class OsobaRequest extends FormRequest
 
     public function rules(): array
     {
-        $request = request();
         return [
             'imie' => 'required|string|max:50',
             'nazwisko' => 'required|string|max:255',
