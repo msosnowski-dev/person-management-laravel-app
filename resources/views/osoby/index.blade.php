@@ -69,6 +69,12 @@
                                             <td class="px-6 py-4 text-right">
                                                 <a href="{{ route('osoba.edit', $osoba->id) }}" class="font-medium bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700 transition">Edycja</a>
                                                 <form action="{{ route('osoba.destroy', $osoba) }}" method="POST" style="display:inline;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="font-medium bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700 transition" onclick="return confirm('Czy na pewno?')">
+                                                        Usuń
+                                                    </button>
+                                                </form>
                                             </td>
                                         </tr>
                                     @empty

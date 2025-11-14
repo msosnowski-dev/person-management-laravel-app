@@ -76,8 +76,9 @@ class OsobaController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Osoba $osoba)
     {
-        //
+        $osoba->delete();
+        return redirect()->route('osoby.index')->with('success', 'Osoba usunięta pomyślnie');
     }
 }
