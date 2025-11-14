@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Osoba;
+use App\Http\Requests\OsobaRequest;
 use App\Services\OsobaService;
 
 
@@ -36,22 +37,9 @@ class OsobaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(OsobaRequest $request)
     {
-        $validated = $request->validate([
-            'nazwisko' => 'required|string|max:255',
-            'imie' => 'required|string|max:50',
-            'data_urodzenia' => 'required|date',
-            'miejscowosc_id' => 'required|exists:miejscowosci,id',
-            'firma_id' => 'required|exists:firmy,id',
-            'oddzial_firmy_id' => [
-                'required',
-                //Reguła blokująca przypisanie oddziały z nie tej firmy
-                Rule::exists('oddzialy_firmy', 'id')->where(function ($query) use ($request) {
-                    $query->where('firma_id', $request->input('firma_id'));
-                }),
-            ]
-        ]);
+        $validated = $request->validated();
 
         Osoba::create($validated);
         return redirect()->route('osoby.index')->with('success', 'Osoba dodana pomyślnie');
