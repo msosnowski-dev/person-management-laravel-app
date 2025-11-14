@@ -17,7 +17,8 @@ class OsobaController extends Controller
      */
     public function index()
     {
-        //
+        $osoby = Osoba::with(['miejscowosc', 'firma', 'oddzialFirmy'])->latest()->get();
+        return view('osoby.index', compact('osoby'));
     }
 
     /**
