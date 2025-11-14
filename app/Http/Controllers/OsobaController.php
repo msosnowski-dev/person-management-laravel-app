@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-
-use App\Models\Miejscowosc;
-use App\Models\Firma;
-use App\Models\OddzialFirmy;
 use App\Models\Osoba;
+use App\Services\OsobaService;
+
 
 class OsobaController extends Controller
 {
+    protected OsobaService $osobaService;
+
+    public function __construct(OsobaService $osobaService)
+    {
+        $this->osobaService = $osobaService;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -26,13 +29,8 @@ class OsobaController extends Controller
      */
     public function create()
     {
-        $miejscowosci = Miejscowosc::select('id', 'nazwa')->get();
-        $firmy = Firma::select('id', 'nazwa')->get();
-
-        //Pobranie listy oddziałów, kiedy została wybrana firma
-        $oddzialy_firmy = old('firma_id') ? OddzialFirmy::where('firma_id', old('firma_id'))->get() : collect();
-
-        return view('osoby.form', compact('miejscowosci', 'firmy', 'oddzialy_firmy'));
+        $data = $this->osobaService->getFormData();
+        return view('osoby.form', $data);
     }
 
     /**
@@ -70,9 +68,10 @@ class OsobaController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Osoba $osoba)
     {
-        //
+        $data = $this->osobaService->getFormData($osoba);
+        return view('osoby.form', compact('osoba') + $data);
     }
 
     /**
