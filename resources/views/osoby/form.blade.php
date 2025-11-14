@@ -2,7 +2,11 @@
     <x-slot name="header">
         <div class="flex align-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Nowa osoba
+                @if(isset($osoba))
+                    Edycja osoby: {{ $osoba->nazwisko.' '.$osoba->imie }}
+                @else
+                    Nowa osoba
+                @endif
             </h2>
 
             <a href="{{ route('osoby.index') }}" class="">
@@ -11,8 +15,11 @@
         </div>
     </x-slot>
 
-    <form method="POST" action="{{ route('osoby.store') }}">
+    <form method="POST" action="{{ isset($osoba) ? route('osoba.update', $osoba) : route('osoba.store') }}">
         @csrf
+        @if (isset($osoba))
+            @method('PUT')
+        @endif
 
         <div class="py-12">
 

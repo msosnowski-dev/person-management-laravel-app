@@ -65,9 +65,12 @@ class OsobaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(OsobaRequest $request, Osoba $osoba)
     {
-        //
+        $validated = $request->validated();
+
+        $osoba->update($validated);
+        return redirect()->route('osoby.index')->with('success', 'Osoba zaktualizowana pomyślnie');
     }
 
     /**

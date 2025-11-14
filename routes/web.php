@@ -7,6 +7,10 @@ use App\Http\Controllers\OsobaController;
 
 Route::redirect('/', '/osoby');
 
-Route::resource('osoby', OsobaController::class);
+Route::get('osoby', [OsobaController::class, 'index'])->name('osoby.index');
+Route::get('osoba', [OsobaController::class, 'create'])->name('osoba.create');
+Route::post('osoba', [OsobaController::class, 'store'])->name('osoba.store');
+Route::get('osoba/{osoba}/edit', [OsobaController::class, 'edit'])->name('osoba.edit');
+Route::put('osoba/{osoba}', [OsobaController::class, 'update'])->name('osoba.update');
 
 Route::get('/oddzialy/{firma_id}', [OddzialFirmyController::class, 'getByFirma']);
