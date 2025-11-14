@@ -2,6 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\OddzialFirmyController;
+use App\Http\Controllers\OsobaController;
+
+Route::redirect('/', '/osoby');
+
+Route::resource('osoby', OsobaController::class);
+
+Route::get('/oddzialy/{firma_id}', [OddzialFirmyController::class, 'getByFirma']);
